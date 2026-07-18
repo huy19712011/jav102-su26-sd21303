@@ -4,7 +4,7 @@ public class JdbcMain {
 
     public static void main(String[] args) {
 
-        DatabaseConnectionManager dcm = new DatabaseConnectionManager("jav102_su26_sd21303", "sa", "123456");
+        //DatabaseConnectionManager dcm = new DatabaseConnectionManager("jav102_su26_sd21303", "sa", "123456");
 
         try (var em = EntityManagerUtils.getEntityManager()) {
 

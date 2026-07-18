@@ -8,6 +8,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @NoArgsConstructor
 @Getter
@@ -26,6 +28,9 @@ public class Bill {
 
     @Column(nullable = false, unique = true)
     String code;
+
+    @OneToMany(mappedBy = "bill", cascade = CascadeType.ALL, orphanRemoval = true)
+    Set<BillDrink> billDrinks = new HashSet<>();
 
     @CreationTimestamp
     @Column(updatable = false)
